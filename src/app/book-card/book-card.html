@@ -1,0 +1,65 @@
+<app-navbar></app-navbar>
+<div class="card-container">
+    <button (click)="openPopup()">Add Book</button>
+    @if(showPopup){
+    <div class="popup">
+        <div class="popup-content">
+
+            <h2>Add Book</h2>
+
+            <label>Book ID</label>
+            <input type="number" [(ngModel)]="id">
+
+            <label>Book Name</label>
+            <input type="text" [(ngModel)]="name">
+
+            <label>Author</label>
+            <input type="text" [(ngModel)]="author">
+
+            <label>Category</label>
+            <input type="text" [(ngModel)]="category">
+
+            <label>Initial_quantity</label>
+            <input type="text" [(ngModel)]="initial_quantity">
+
+            <label>Available</label>
+            <select [(ngModel)]="available">
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+            </select>
+
+            <div class="popup-buttons">
+                <button class="add-btn" (click)="addBook()">Add Book</button>
+                <button class="cancel-btn" (click)="closePopup()">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+    }
+    @for (book of books; track book.id) {
+    <div class="book-card">
+        <button class="Del-btn" (click)="deleteBook(book.id)">Delete</button>
+        <div class="book-image">
+            📚
+        </div>
+        <div class="book-details">
+            <h2>{{ book.name }}</h2>
+            <p><strong>Book ID:</strong> {{ book.id }}</p>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p><strong>Category:</strong> {{ book.category }}</p>
+            <p><strong>Quantity:</strong> {{ book.quantity }}</p>
+            <p>
+                <strong>Status:</strong>
+                <span [class.available]="book.available" [class.not-available]="!book.available">
+                    {{ book.available ? 'Available' : 'Not Available' }}
+                </span>
+            </p>
+            <button (click)="borrow(book.id)">Borrow Book</button>
+            @if(book.quantity < book.initial_quantity){
+            <button (click)="returnBook(book.id)">Return</button>
+            }
+        </div>
+    </div>
+    }
+</div>

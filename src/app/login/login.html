@@ -1,0 +1,29 @@
+<div class="login-container">
+    <div class="login-card">
+
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to continue</p>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input
+                type="text"
+                [(ngModel)]="username"
+                placeholder="Enter your username">
+
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                #pass
+                type="password"
+                [(ngModel)]="password"
+                placeholder="Enter your password"
+                (keyup.enter)="login()">
+        </div>
+
+        <button type="submit" (click)="login()">Login</button>
+
+    </div>
+</div>

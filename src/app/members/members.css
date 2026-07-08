@@ -1,0 +1,193 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.members-container {
+    width: 90%;
+    margin: 40px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: column;
+    gap: 25px;
+}
+.container2{
+    display: flex;
+    gap: 25px;
+}
+.member-card {
+    width: 280px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.member-card img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #1976d2;
+    margin-bottom: 15px;
+}
+
+.member-card h3 {
+    color: #1976d2;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.member-card p {
+    font-size: 16px;
+    color: #555;
+    margin: 8px 0;
+}
+
+.member-card p:first-of-type {
+    margin-top: 15px;
+}
+
+.member-card strong {
+    color: #222;
+}
+
+.member-card::before {
+    content: "";
+    display: block;
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, #1976d2, #42a5f5);
+    border-radius: 15px 15px 0 0;
+    margin: -25px -25px 20px -25px;
+}
+
+/* Popup Background */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Popup Box */
+.popup-content {
+    width: 400px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    animation: popupAnimation 0.3s ease;
+}
+
+/* Heading */
+.popup-content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1976d2;
+}
+
+/* Labels */
+.popup-content label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+.popup-content input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.popup-content input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 5px rgba(25,118,210,0.3);
+}
+
+/* Buttons Container */
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+/* Add Button */
+.popup-buttons button:first-child {
+    background: #1976d2;
+    color: white;
+}
+
+/* Cancel Button */
+.popup-buttons button:last-child {
+    background: #e53935;
+    color: white;
+}
+
+/* Buttons */
+.popup-buttons button {
+    width: 48%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.popup-buttons button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+#add-mem-btn {
+    float: right;
+    margin: 20px 40px 20px 0;
+    padding: 12px 28px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#add-mem-btn:hover {
+    background: #1565c0;
+}
+/* Animation */
+@keyframes popupAnimation {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
