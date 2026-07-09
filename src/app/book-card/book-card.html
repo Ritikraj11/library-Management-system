@@ -1,3 +1,4 @@
+@if(isLoggedIn){
 <app-navbar></app-navbar>
 <div class="card-container">
     <button (click)="openPopup()">Add Book</button>
@@ -37,6 +38,19 @@
     </div>
 
     }
+    <!-- @if(borrowPopUp){
+    <select name="SelectMember" >
+        <option value="#">Select Member</option>
+         @for (member of members; track member.id) {
+            <option [value]="member.id">
+                {{member.name}}
+            </option>
+         }
+         <button>Allot</button>
+    </select>
+    } -->
+
+
     @for (book of books; track book.id) {
     <div class="book-card">
         <button class="Del-btn" (click)="deleteBook(book.id)">Delete</button>
@@ -55,11 +69,16 @@
                     {{ book.available ? 'Available' : 'Not Available' }}
                 </span>
             </p>
+            @if(book.quantity > 0){
             <button (click)="borrow(book.id)">Borrow Book</button>
-            @if(book.quantity < book.initial_quantity){
-            <button (click)="returnBook(book.id)">Return</button>
             }
+            @if(book.quantity < book.initial_quantity){ <button (click)="returnBook(book.id)">Return</button>
+                }
         </div>
     </div>
     }
 </div>
+}
+@else {
+<p>Please Login</p>
+}

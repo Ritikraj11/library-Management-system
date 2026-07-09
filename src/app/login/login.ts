@@ -31,8 +31,7 @@ export class Login {
       this.isLoggedIn = true;
       this.router.navigate(['home'])
       localStorage.setItem('authToken','abcde')
-    }else{
-      alert("Error")
+      localStorage.setItem('username',FetchUser.username)
     }
 }
 }

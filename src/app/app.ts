@@ -13,18 +13,20 @@ export class App implements OnInit {
       localStorage.setItem('books', JSON.stringify([
         {
           id: 101,
-          name: 'The Alchemist',
-          author: 'Paulo Coelho',
-          category: 'Fiction',
+          name: 'Concept of Physics',
+          author: 'H C Verma',
+          category: 'Science',
           available: true,
+          initial_quantity: 10,
           quantity:10,
         },
         {
           id: 102,
-          name: 'Atomic Habits',
-          author: 'James Clear',
-          category: 'Self Help',
+          name: 'Head First C',
+          author: 'Robert C. Seacord',
+          category: 'Programming',
           available: false,
+          initial_quantity: 10,
           quantity:0,
         },
         {
@@ -33,6 +35,7 @@ export class App implements OnInit {
           author: 'Robert C. Martin',
           category: 'Programming',
           available: true,
+          initial_quantity: 10,
           quantity:10,
         },
         {
@@ -41,6 +44,7 @@ export class App implements OnInit {
           author: 'J.R.R. Tolkien',
           category: 'Fantasy',
           available: true,
+          initial_quantity: 10,
           quantity:10,
         }
       ]));

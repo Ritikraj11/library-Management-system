@@ -1,26 +1,37 @@
+@if(isLoggedIn){
+
 <app-navbar></app-navbar>
 
 <div class="dashboard">
-
     <div class="total-books">
-        <div class="book-img">
-            📚
-        </div>
-
+        <a routerLink="/books">
+            <div class="book-img">
+                📚
+            </div>
+        </a>
         <div class="number">
-            <h2>Total Books</h2>
+            <a routerLink="/books">
+                <h2>Total Books</h2>
+            </a>
             <p><strong>{{ booksArr.length }}</strong></p>
         </div>
     </div>
 
     <div class="total-Members">
-        <div class="member-img">
-            👥
-        </div>
-
+        <a routerLink="/members">
+            <div class="member-img">
+                👥
+            </div>
+        </a>
         <div class="number">
-            <h2>Total Members</h2>
+            <a routerLink="/members">
+                <h2>Total Members</h2>
+            </a>
             <p><strong>{{ memberArr.length }}</strong></p>
         </div>
     </div>
 </div>
+}
+@else{
+<p>Please Log in</p>
+}

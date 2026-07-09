@@ -2,7 +2,9 @@
   <div class="logo">
     📚 LibraryMS
   </div>
-
+  <div class="user">
+   Welcome {{username}}
+  </div>
   <ul class="nav-links">
     <li class="#logout">
       <a (click)="logout()" class="logout" style="cursor: pointer;">Logout</a>
@@ -10,6 +12,6 @@
     <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
     <li><a routerLink="/books" routerLinkActive="active">Books</a></li>
     <li><a routerLink="/members" routerLinkActive="active">Members</a></li>
-    <li><a routerLink="/borrow" routerLinkActive="active">Borrow</a></li>
+    <!-- <li><a routerLink="/borrow" routerLinkActive="active">Borrow</a></li> -->
   </ul>
 </nav>

@@ -10,12 +10,16 @@ import { Navbar } from '../navbar/navbar';
   styleUrl: './members.css',
 })
 export class Members implements OnInit {
-
+  isLoggedIn = false
   ngOnInit() {
     const data = localStorage.getItem('members')
 
     if (data) {
       this.members = JSON.parse(data)
+    }
+    const auth = localStorage.getItem('authToken')
+    if(auth === 'abcde'){
+      this.isLoggedIn = !!auth
     }
   }
   id: number = 0;
